@@ -1,0 +1,90 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Job Portal{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2>Welcome to Your Dashboard!</h2>
+
+    <p class="text-muted">
+        Hello, {{ current_user.user.name }}
+    </p>
+
+    <div class="row mt-4">
+
+        {% if current_user.role == 'seeker' %}
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-4">
+                <h4>Find Jobs</h4>
+                <p>Explore the latest job opportunities.</p>
+
+                <a href="{{ url_for('seeker_dashboard') }}"
+                   class="btn btn-primary">
+                    Browse Jobs
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-4">
+                <h4>My Applications</h4>
+                <p>Track your submitted job applications.</p>
+
+                <a href="{{ url_for('my_applications') }}"
+                   class="btn btn-success">
+                    View Applications
+                </a>
+            </div>
+        </div>
+
+        {% elif current_user.role == 'employer' %}
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-4">
+                <h4>Post Jobs</h4>
+                <p>Publish new job opportunities.</p>
+
+                <a href="{{ url_for('post_job') }}"
+                   class="btn btn-primary">
+                    Post a Job
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-4">
+                <h4>Manage Jobs</h4>
+                <p>View your published job listings.</p>
+
+                <a href="{{ url_for('employer_dashboard') }}"
+                   class="btn btn-success">
+                    Manage Jobs
+                </a>
+            </div>
+        </div>
+
+        {% elif current_user.role == 'admin' %}
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow p-4">
+                <h4>Admin Panel</h4>
+                <p>Manage users and job listings.</p>
+
+                <a href="{{ url_for('admin_dashboard') }}"
+                   class="btn btn-danger">
+                    Admin Dashboard
+                </a>
+            </div>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

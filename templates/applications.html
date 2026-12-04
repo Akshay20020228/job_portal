@@ -1,0 +1,59 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Applications - Job Portal{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">My Job Applications</h2>
+
+    {% if applications %}
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Application Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td>{{ application.job.title }}</td>
+                    <td>{{ application.job.company }}</td>
+                    <td>{{ application.job.location }}</td>
+                    <td>
+                        <span class="badge bg-warning text-dark">
+                            {{ application.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-info">
+        You haven't applied for any jobs yet.
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('seeker_dashboard') }}"
+       class="btn btn-primary">
+        Back to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

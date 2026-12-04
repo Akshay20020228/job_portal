@@ -1,0 +1,57 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - Job Portal{% endblock %}
+
+{% block content %}
+
+<div class="hero">
+    <h1>Find Your Dream Job</h1>
+    <p>Discover opportunities and build your career.</p>
+
+    <form action="/" method="GET" class="row justify-content-center mt-4">
+        <div class="col-md-4">
+            <input type="text" name="location"
+                   class="form-control"
+                   placeholder="Enter location">
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="category"
+                   class="form-control"
+                   placeholder="Job category">
+        </div>
+
+        <div class="col-md-2">
+            <button class="btn btn-warning w-100">Search Jobs</button>
+        </div>
+    </form>
+</div>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Latest Job Opportunities</h2>
+
+    <div class="row">
+        {% for job in jobs %}
+        <div class="col-md-6">
+            <div class="card job-card p-3">
+                <div class="card-body">
+                    <h4>{{ job.title }}</h4>
+                    <p><strong>Company:</strong> {{ job.company }}</p>
+                    <p><strong>Location:</strong> {{ job.location }}</p>
+                    <p><strong>Salary:</strong> {{ job.salary }}</p>
+
+                    <a href="{{ url_for('job_details', job_id=job.id) }}"
+                       class="btn btn-primary">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <p>No jobs available currently.</p>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
